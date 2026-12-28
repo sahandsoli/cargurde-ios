@@ -311,6 +311,20 @@
   <div class="orb orb-3"></div>
 </div>
 
+<!-- بنر هوشمند نصب ۱کلیکی روی آیفون (فقط قبل از نصب روی Home Screen نمایش داده می‌شود) -->
+<div id="iosInstallPrompt" class="glass-card" style="display:none;position:fixed;bottom:16px;left:12px;right:12px;z-index:3000;padding:13px 14px;border:1.5px solid #0EA5E9;box-shadow:0 14px 32px rgba(2,132,199,0.28);">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <strong style="font-size:13.2px;color:#0284C7;">📲 نصب اپلیکیشن روی صفحه اصلی آیفون</strong>
+    <button onclick="document.getElementById('iosInstallPrompt').style.display='none'" style="border:none;background:transparent;font-size:16px;color:#5E82A3;cursor:pointer;">✕</button>
+  </div>
+  <p style="font-size:11.3px;color:#355C7D;margin-top:4px;line-height:1.55;">
+    دکمه زیر را بزنید (سپس در `Settings -> Profile Downloaded -> Install`) یا در نوار پایین Safari دکمه <b>Share ⬆️</b> و گزینه <b>Add to Home Screen</b> را انتخاب کنید:
+  </p>
+  <a href="./CarGuard_iOS_Installer.mobileconfig" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px;height:42px;border-radius:13px;background:linear-gradient(135deg,#38BDF8,#0284C7);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 5px 14px rgba(2,132,199,0.28);">
+    ⬇️ نصب مستقیم آیکون برنامه روی آیفون
+  </a>
+</div>
+
 <!-- صفحه قفل امنیتی لیکوید گلس -->
 <div id="lockOverlay">
   <div class="lock-box">
@@ -760,6 +774,10 @@
   }
 
   window.onload = () => {
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    if (!isStandalone) {
+      document.getElementById('iosInstallPrompt').style.display = 'block';
+    }
     document.getElementById('inCarSim').value = store.getItem('car_sim') || '';
     document.getElementById('inTopic').value = store.getItem('topic') || 'sahand_car_tracker_c3';
     document.getElementById('inApn').value = store.getItem('apn') || 'mtnirancell';
