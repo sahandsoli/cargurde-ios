@@ -73,5 +73,12 @@ struct LockScreenView: View {
             }
             .padding(26)
         }
+        .onAppear {
+            if vm.phoneBiometricEnabled && !vm.isAppUnlocked {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                    if !vm.isAppUnlocked { vm.unlockWithBiometric() }
+                }
+            }
+        }
     }
 }

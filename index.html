@@ -325,15 +325,31 @@
   </button>
 </div>
 
-<!-- صفحه قفل امنیتی لیکوید گلس -->
+<!-- صفحه قفل امنیتی لیکوید گلس با پشتیبانی واقعی از Face ID سخت‌افزاری آیفون -->
 <div id="lockOverlay">
   <div class="lock-box">
     <div class="lock-logo"><img src="apple-touch-icon.png" alt="CarGuard" /></div>
     <h2 style="font-size:21px;font-weight:900;">محافظ هوشمند خودرو</h2>
-    <p style="font-size:12.2px;color:var(--text-secondary);">نسخه شیشه مایع iOS • رمز برنامه را وارد کنید (پیش‌فرض: 1234)</p>
-    <div class="glass-card section-card" style="width:100%;padding:18px;">
-      <input id="pinInput" type="password" class="glass-input" style="text-align:center;" placeholder="رمز ورود به برنامه" />
-      <button class="btn-glossy btn-sky" style="height:46px;" onclick="unlockApp()">ورود به پنل شیشه‌ای خودرو</button>
+    <p style="font-size:12.2px;color:var(--text-secondary);">برای ورود به پنل شیشه مایع خودرو از <b>Face ID</b> آیفون استفاده کنید یا رمز برنامه را وارد نمایید</p>
+    <div class="glass-card section-card" style="width:100%;padding:18px;gap:10px;">
+      <button id="btnFaceIdUnlock" class="btn-glossy btn-sky" style="height:50px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;" onclick="unlockOrRegisterFaceId(true)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/>
+          <path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+          <line x1="9" y1="9" x2="9" y2="10.5"/><line x1="15" y1="9" x2="15" y2="10.5"/>
+          <path d="M12 9v3.5h-1"/><path d="M9.2 15.2a4 4 0 0 0 5.6 0"/>
+        </svg>
+        <span id="faceIdBtnLabel">ورود با Face ID آیفون</span>
+      </button>
+
+      <div style="display:flex;align-items:center;gap:8px;margin:2px 0;">
+        <div style="flex:1;height:1px;background:rgba(56,189,248,0.4);"></div>
+        <span style="font-size:10.5px;color:var(--text-muted);font-weight:700;">یا ورود با رمز عبور</span>
+        <div style="flex:1;height:1px;background:rgba(56,189,248,0.4);"></div>
+      </div>
+
+      <input id="pinInput" type="password" class="glass-input" style="text-align:center;" placeholder="رمز ورود (پیش‌فرض: 1234)" />
+      <button class="btn-outline" style="height:44px;font-size:13px;" onclick="unlockApp()">ورود با رمز عبور</button>
     </div>
   </div>
 </div>
@@ -462,8 +478,16 @@
     </div>
 
     <div class="glass-card section-card">
-      <h3>🛡️ تغییر رمز ورود به اپلیکیشن</h3>
-      <input id="inNewPin" class="glass-input" type="password" placeholder="رمز جدید برنامه" />
+      <h3>🛡️ قفل ورود به برنامه (Face ID آیفون و رمز عبور)</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span style="font-size:12.2px;font-weight:800;">ورود سریع با Face ID / Touch ID آیفون</span>
+        <label class="ios-switch">
+          <input id="swFaceIdAuto" type="checkbox" checked onchange="toggleFaceIdSetting(this.checked)" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <button class="btn-glossy btn-sky" style="height:42px;font-size:12px;" onclick="registerFaceIdNow()">فعالسازی / ثبت مجدد Face ID این آیفون</button>
+      <input id="inNewPin" class="glass-input" type="password" placeholder="تعیین رمز عبور جدید برنامه" />
       <button class="btn-outline" style="height:43px;" onclick="saveNewPin()">ذخیره رمز جدید</button>
     </div>
   </div>
@@ -496,15 +520,135 @@
     return t;
   }
 
+  function completeUnlock() {
+    document.getElementById('lockOverlay').style.display = 'none';
+    setTimeout(() => map && map.invalidateSize(), 150);
+  }
+
   function unlockApp() {
     const saved = store.getItem('app_pin') || '1234';
     const val = document.getElementById('pinInput').value.trim();
     if (val === saved) {
-      document.getElementById('lockOverlay').style.display = 'none';
-      setTimeout(() => map && map.invalidateSize(), 150);
+      completeUnlock();
     } else {
       alert('رمز عبور اشتباه است!');
     }
+  }
+
+  function bufToB64Url(buf) {
+    const bytes = new Uint8Array(buf);
+    let s = '';
+    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function b64UrlToUint8(b64url) {
+    const pad = '='.repeat((4 - (b64url.length % 4)) % 4);
+    const b64 = (b64url + pad).replace(/-/g, '+').replace(/_/g, '/');
+    const raw = atob(b64);
+    const arr = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+
+  function refreshFaceIdButtonText() {
+    const hasCred = !!store.getItem('faceid_cred_id');
+    const lbl = document.getElementById('faceIdBtnLabel');
+    if (lbl) lbl.textContent = hasCred ? 'ورود با Face ID آیفون' : 'فعالسازی و ورود با Face ID آیفون';
+  }
+
+  async function registerFaceIdNow() {
+    if (!window.PublicKeyCredential || !navigator.credentials) {
+      alert('مرورگر فعلی از سنسور بیومتریک WebAuthn پشتیبانی نمی‌کند؛ لطفاً لینک را با HTTPS در Safari آیفون باز کنید.');
+      return false;
+    }
+    try {
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const userId = crypto.getRandomValues(new Uint8Array(16));
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: challenge,
+          rp: { name: 'محافظ هوشمند خودرو (CarGuard Pro)' },
+          user: {
+            id: userId,
+            name: 'carguard_owner',
+            displayName: 'صاحب خودرو'
+          },
+          pubKeyCredParams: [
+            { type: 'public-key', alg: -7 },
+            { type: 'public-key', alg: -257 }
+          ],
+          authenticatorSelection: {
+            authenticatorAttachment: 'platform',
+            userVerification: 'required',
+            residentKey: 'preferred'
+          },
+          timeout: 60000,
+          attestation: 'none'
+        }
+      });
+      if (cred && cred.rawId) {
+        store.setItem('faceid_cred_id', bufToB64Url(cred.rawId));
+        store.setItem('faceid_enabled', '1');
+        refreshFaceIdButtonText();
+        return true;
+      }
+    } catch (e) {
+      if (e && e.name !== 'NotAllowedError') {
+        alert('خطا در ثبت Face ID: ' + (e.message || e.name));
+      }
+    }
+    return false;
+  }
+
+  async function unlockOrRegisterFaceId(fromUserTap) {
+    if (store.getItem('faceid_enabled') === '0' && !fromUserTap) return;
+    if (!window.PublicKeyCredential || !navigator.credentials) {
+      if (fromUserTap) alert('برای استفاده از Face ID، برنامه را از لینک امن HTTPS در Safari یا از آیکون Home Screen باز کنید.');
+      return;
+    }
+    const savedCredId = store.getItem('faceid_cred_id');
+    if (!savedCredId) {
+      if (!fromUserTap) return;
+      const savedPin = store.getItem('app_pin') || '1234';
+      const typedPin = document.getElementById('pinInput').value.trim();
+      if (savedPin !== '1234' && typedPin !== savedPin) {
+        alert('برای ثبت اولیه Face ID، ابتدا یک‌بار رمز فعلی خود را در کادر رمز وارد کنید و سپس دکمه Face ID را بزنید.');
+        return;
+      }
+      const ok = await registerFaceIdNow();
+      if (ok) completeUnlock();
+      return;
+    }
+
+    try {
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: challenge,
+          allowCredentials: [{
+            type: 'public-key',
+            id: b64UrlToUint8(savedCredId),
+            transports: ['internal']
+          }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+      if (assertion) {
+        completeUnlock();
+      }
+    } catch (e) {
+      // اگر کلید Passkey از تنظیمات گوشی پاک شده بود، امکان ثبت مجدد با رمز فراهم باشد
+      if (fromUserTap && e && e.name === 'InvalidStateError') {
+        store.removeItem('faceid_cred_id');
+        refreshFaceIdButtonText();
+      }
+    }
+  }
+
+  function toggleFaceIdSetting(enabled) {
+    store.setItem('faceid_enabled', enabled ? '1' : '0');
   }
 
   function switchTab(idx) {
@@ -795,9 +939,14 @@
     document.getElementById('inTopic').value = store.getItem('topic') || 'sahand_car_tracker_c3';
     document.getElementById('inApn').value = store.getItem('apn') || 'mtnirancell';
     document.getElementById('inLicense').value = store.getItem('board_lic') || '';
+    document.getElementById('swFaceIdAuto').checked = store.getItem('faceid_enabled') !== '0';
+    refreshFaceIdButtonText();
     initMap();
     renderSlots();
     startNtfyPoll();
+    if (store.getItem('faceid_cred_id') && store.getItem('faceid_enabled') !== '0') {
+      setTimeout(() => unlockOrRegisterFaceId(false), 320);
+    }
   };
 </script>
 </body>
