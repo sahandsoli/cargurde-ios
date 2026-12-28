@@ -320,9 +320,9 @@
   <p style="font-size:11.3px;color:#355C7D;margin-top:4px;line-height:1.55;">
     دکمه زیر را بزنید (سپس در `Settings -> Profile Downloaded -> Install`) یا در نوار پایین Safari دکمه <b>Share ⬆️</b> و گزینه <b>Add to Home Screen</b> را انتخاب کنید:
   </p>
-  <a href="./CarGuard_iOS_Installer.mobileconfig" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px;height:42px;border-radius:13px;background:linear-gradient(135deg,#38BDF8,#0284C7);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 5px 14px rgba(2,132,199,0.28);">
+  <button onclick="installIosProfile()" style="width:100%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:8px;height:42px;border-radius:13px;background:linear-gradient(135deg,#38BDF8,#0284C7);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 5px 14px rgba(2,132,199,0.28);">
     ⬇️ نصب مستقیم آیکون برنامه روی آیفون
-  </a>
+  </button>
 </div>
 
 <!-- صفحه قفل امنیتی لیکوید گلس -->
@@ -771,6 +771,19 @@
         } catch (_) {}
       };
     } catch (_) {}
+  }
+
+  async function installIosProfile() {
+    try {
+      const r = await fetch('./CarGuard_iOS_Installer.mobileconfig');
+      const buf = await r.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      window.location.href = 'data:application/x-apple-aspen-config;base64,' + btoa(bin);
+    } catch (e) {
+      alert('از نوار پایین Safari دکمه Share ⬆️ و گزینه Add to Home Screen را بزنید.');
+    }
   }
 
   window.onload = () => {
