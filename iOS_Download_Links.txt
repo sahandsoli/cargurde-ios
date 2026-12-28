@@ -1,0 +1,17 @@
+﻿====================================================================
+   محافظ هوشمند خودرو (CarGuard Pro v3.0.0 — iOS Liquid Glass + Face ID)
+   لینک‌های مستقیم نصب و دانلود نسخه آیفون (مجهز به Face ID واقعی)
+====================================================================
+
+1) لینک نصب فوری روی آیفون با Face ID (با اسکن QR یا باز کردن در Safari):
+https://rawcdn.githack.com/sahandsoli/cargurde-ios/758fe5b/index.html
+
+2) لینک همیشگی برنچ اصلی:
+https://raw.githack.com/sahandsoli/cargurde-ios/main/index.html
+
+3) لینک دانلود مستقیم فایل نصبی نیتیو (.ipa) برای نصب با Sideloadly / AltStore:
+https://github.com/sahandsoli/cargurde-ios/releases/download/v3.0.0/CarGuardPro-iOS-LiquidGlass.ipa
+
+4) ریپازیتوری عمومی اختصاصی اپلیکیشن iOS:
+https://github.com/sahandsoli/cargurde-ios
+====================================================================
