@@ -1,0 +1,26 @@
+name: CarGuardPro
+options:
+  bundleIdPrefix: com.carguard
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+targets:
+  CarGuardPro:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: CarGuardPro
+    info:
+      path: CarGuardPro/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.carguard.smartshield.ios
+        MARKETING_VERSION: "3.0.0"
+        CURRENT_PROJECT_VERSION: "9"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""

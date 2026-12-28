@@ -1,0 +1,264 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000012B00000100000001 /* CarGuardProApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012B00000100000001 /* CarGuardProApp.swift */; };
+		A10000022B00000100000001 /* LiquidGlassTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000022B00000100000001 /* LiquidGlassTheme.swift */; };
+		A10000032B00000100000001 /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000032B00000100000001 /* TelemetryModels.swift */; };
+		A10000042B00000100000001 /* BleCarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000042B00000100000001 /* BleCarManager.swift */; };
+		A10000052B00000100000001 /* WifiCarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000052B00000100000001 /* WifiCarManager.swift */; };
+		A10000062B00000100000001 /* CarGuardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000062B00000100000001 /* CarGuardViewModel.swift */; };
+		A10000072B00000100000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000072B00000100000001 /* ContentView.swift */; };
+		A10000082B00000100000001 /* DashboardMapTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000082B00000100000001 /* DashboardMapTabView.swift */; };
+		A10000092B00000100000001 /* FingerprintsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000092B00000100000001 /* FingerprintsTabView.swift */; };
+		A100000A2B00000100000001 /* SettingsSecurityTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000A2B00000100000001 /* SettingsSecurityTabView.swift */; };
+		A100000B2B00000100000001 /* LockScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B2B00000100000001 /* LockScreenView.swift */; };
+		A100000C2B00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B100000C2B00000100000001 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000002B00000100000001 /* CarGuardPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarGuardPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000012B00000100000001 /* CarGuardProApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarGuardProApp.swift; sourceTree = "<group>"; };
+		B10000022B00000100000001 /* LiquidGlassTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme/LiquidGlassTheme.swift; sourceTree = "<group>"; };
+		B10000032B00000100000001 /* TelemetryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/TelemetryModels.swift; sourceTree = "<group>"; };
+		B10000042B00000100000001 /* BleCarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/BleCarManager.swift; sourceTree = "<group>"; };
+		B10000052B00000100000001 /* WifiCarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/WifiCarManager.swift; sourceTree = "<group>"; };
+		B10000062B00000100000001 /* CarGuardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/CarGuardViewModel.swift; sourceTree = "<group>"; };
+		B10000072B00000100000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ContentView.swift; sourceTree = "<group>"; };
+		B10000082B00000100000001 /* DashboardMapTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DashboardMapTabView.swift; sourceTree = "<group>"; };
+		B10000092B00000100000001 /* FingerprintsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/FingerprintsTabView.swift; sourceTree = "<group>"; };
+		B100000A2B00000100000001 /* SettingsSecurityTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsSecurityTabView.swift; sourceTree = "<group>"; };
+		B100000B2B00000100000001 /* LockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/LockScreenView.swift; sourceTree = "<group>"; };
+		B100000C2B00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B100000D2B00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10000012B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D10000012B00000100000001 = {
+			isa = PBXGroup;
+			children = (
+				D10000022B00000100000001 /* CarGuardPro */,
+				D10000032B00000100000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D10000022B00000100000001 /* CarGuardPro */ = {
+			isa = PBXGroup;
+			children = (
+				B10000012B00000100000001 /* CarGuardProApp.swift */,
+				B10000022B00000100000001 /* LiquidGlassTheme.swift */,
+				B10000032B00000100000001 /* TelemetryModels.swift */,
+				B10000042B00000100000001 /* BleCarManager.swift */,
+				B10000052B00000100000001 /* WifiCarManager.swift */,
+				B10000062B00000100000001 /* CarGuardViewModel.swift */,
+				B10000072B00000100000001 /* ContentView.swift */,
+				B10000082B00000100000001 /* DashboardMapTabView.swift */,
+				B10000092B00000100000001 /* FingerprintsTabView.swift */,
+				B100000A2B00000100000001 /* SettingsSecurityTabView.swift */,
+				B100000B2B00000100000001 /* LockScreenView.swift */,
+				B100000C2B00000100000001 /* Assets.xcassets */,
+				B100000D2B00000100000001 /* Info.plist */,
+			);
+			path = CarGuardPro;
+			sourceTree = "<group>";
+		};
+		D10000032B00000100000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000002B00000100000001 /* CarGuardPro.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000012B00000100000001 /* CarGuardPro */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000022B00000100000001 /* Build configuration list for PBXNativeTarget "CarGuardPro" */;
+			buildPhases = (
+				C10000022B00000100000001 /* Sources */,
+				C10000012B00000100000001 /* Frameworks */,
+				C10000032B00000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CarGuardPro;
+			productName = CarGuardPro;
+			productReference = B10000002B00000100000001 /* CarGuardPro.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E10000002B00000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+			};
+			buildConfigurationList = F10000012B00000100000001 /* Build configuration list for PBXProject "CarGuardPro" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fa;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				fa,
+				Base,
+			);
+			mainGroup = D10000012B00000100000001;
+			productRefGroup = D10000032B00000100000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000012B00000100000001 /* CarGuardPro */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C10000032B00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000C2B00000100000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C10000022B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000012B00000100000001 /* CarGuardProApp.swift in Sources */,
+				A10000022B00000100000001 /* LiquidGlassTheme.swift in Sources */,
+				A10000032B00000100000001 /* TelemetryModels.swift in Sources */,
+				A10000042B00000100000001 /* BleCarManager.swift in Sources */,
+				A10000052B00000100000001 /* WifiCarManager.swift in Sources */,
+				A10000062B00000100000001 /* CarGuardViewModel.swift in Sources */,
+				A10000072B00000100000001 /* ContentView.swift in Sources */,
+				A10000082B00000100000001 /* DashboardMapTabView.swift in Sources */,
+				A10000092B00000100000001 /* FingerprintsTabView.swift in Sources */,
+				A100000A2B00000100000001 /* SettingsSecurityTabView.swift in Sources */,
+				A100000B2B00000100000001 /* LockScreenView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F10000032B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		F10000042B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		F10000052B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 9;
+				INFOPLIST_FILE = CarGuardPro/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.carguard.smartshield.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F10000062B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 9;
+				INFOPLIST_FILE = CarGuardPro/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.carguard.smartshield.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10000012B00000100000001 /* Build configuration list for PBXProject "CarGuardPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F10000032B00000100000001 /* Debug */,
+				F10000042B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000022B00000100000001 /* Build configuration list for PBXNativeTarget "CarGuardPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F10000052B00000100000001 /* Debug */,
+				F10000062B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E10000002B00000100000001 /* Project object */;
+}

@@ -1,0 +1,62 @@
+name: Build iOS IPA & Publish Release
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios-ipa:
+    name: Build Unsigned iOS IPA (Xcode macOS)
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout iOS Repository
+        uses: actions/checkout@v4
+
+      - name: Generate Xcode Project via XcodeGen
+        run: |
+          if ! command -v xcodegen &> /dev/null; then
+            brew install xcodegen
+          fi
+          xcodegen generate
+
+      - name: Build CarGuardPro for iOS (arm64 Release)
+        run: |
+          xcodebuild clean build \
+            -project CarGuardPro.xcodeproj \
+            -scheme CarGuardPro \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package CarGuardPro-iOS-LiquidGlass.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CarGuardPro.app Payload/
+          zip -qry CarGuardPro-iOS-LiquidGlass.ipa Payload
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarGuardPro-iOS-LiquidGlass-IPA
+          path: CarGuardPro-iOS-LiquidGlass.ipa
+          retention-days: 90
+
+      - name: Publish IPA to Public GitHub Releases (v3.0.0)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v3.0.0 >/dev/null 2>&1; then
+            gh release upload v3.0.0 CarGuardPro-iOS-LiquidGlass.ipa --clobber
+          else
+            gh release create v3.0.0 CarGuardPro-iOS-LiquidGlass.ipa \
+              --title "CarGuard Pro iOS v3.0.0 (Liquid Glass Light-Blue)" \
+              --notes "فایل نصبی iOS (.ipa) با طراحی شیشه مایع آبی روشن — قابل نصب با Sideloadly / AltStore روی آیفون"
+          fi

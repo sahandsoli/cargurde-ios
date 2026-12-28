@@ -1,0 +1,25 @@
+{
+  "name": "محافظ هوشمند خودرو — CarGuard Pro",
+  "short_name": "محافظ خودرو",
+  "description": "سیستم ضد سرقت، ردیاب زنده GPS، لرن اثر انگشت و کنترل شیشه مایع خودرو (نسخه iOS)",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#DFF1FF",
+  "theme_color": "#D9EEFF",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
