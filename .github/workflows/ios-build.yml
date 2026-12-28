@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-ios-ipa:
     name: Build Unsigned iOS IPA (Xcode macOS)
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout iOS Repository
